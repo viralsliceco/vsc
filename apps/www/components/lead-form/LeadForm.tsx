@@ -28,7 +28,7 @@ import {
 } from "@/lib/lead-types";
 import { captureAttribution, getAttribution } from "@/lib/utm";
 import { trackLead } from "@/components/meta-pixel";
-import { sendGAEvent } from "@next/third-parties/google";
+import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 import { Label, FieldError, TextInput, Select, TextArea } from "./fields";
 
 type Errors = Partial<Record<keyof LeadInput, string>>;
@@ -178,6 +178,10 @@ export default function LeadForm() {
         lead_revenue: result.data.monthlyRevenue,
         lead_budget: result.data.marketingBudget,
       });
+      // Google Ads conversion: the GTM container (GTM-M8F7GV96) has a
+      // "Lead Form Submit Event" trigger on this event name wired to the
+      // "Book appointment" conversion action (AW-18594112451).
+      sendGTMEvent({ event: "lead_form_submit" });
       router.push("/thanks");
     } catch (err) {
       console.error("[lead] submit failed", err);
