@@ -59,6 +59,22 @@ const nextConfig = {
       },
     ];
   },
+  // Blog is hidden (routes removed); send old indexed URLs to the homepage.
+  // Non-permanent so the redirect isn't cached forever if the blog comes back.
+  async redirects() {
+    return [
+      {
+        source: "/blog",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/blog/:path*",
+        destination: "/",
+        permanent: false,
+      },
+    ];
+  },
   // PostHog rewrites
   async rewrites() {
     return [
