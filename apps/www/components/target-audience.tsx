@@ -30,7 +30,7 @@ const TargetAudience = () => {
                 <b className="font-bold text-text-primary">Influencers</b>{" "}
                 make viral videos.
               </p>
-              <Link href="/contact">
+              <Link href="/creators?utm_source=home&utm_medium=cta&utm_campaign=influencer_card">
                 <Button className="inline-flex items-center justify-center cursor-pointer rounded-2xl bg-primary px-8 py-4 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                   Become A VSC Influencer
                 </Button>
@@ -64,7 +64,7 @@ const TargetAudience = () => {
                 <b className="font-bold text-text-primary">Businesses</b> into
                 cultural relevance at scale.
               </p>
-              <Link href="/contact">
+              <Link href="/get-started?utm_source=home&utm_medium=cta&utm_campaign=business_card">
                 <Button className="inline-flex items-center justify-center cursor-pointer rounded-2xl bg-primary px-8 py-4 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90">
                   Work With VSC
                 </Button>
