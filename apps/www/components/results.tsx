@@ -177,8 +177,8 @@ export default function ResultsSection() {
                         <CaseCard key={study.name} study={study} />
                     ))}
 
-                    {/* Closing tile */}
-                    <div className="flex min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-zinc-950 p-6 text-center">
+                    {/* Closing tile — alone on its last row, so center it */}
+                    <div className="flex min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-zinc-950 p-6 text-center md:col-span-2 lg:col-span-1 lg:col-start-2">
                         <div className="font-anton text-3xl uppercase text-text-primary">
                             Your brand here.
                         </div>
