@@ -39,6 +39,12 @@ const structuredData = {
 const ServicesSection = dynamic(() => import("../components/services"), {
   loading: () => <div className="min-h-[600px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
 });
+const GrowthPillars = dynamic(() => import("../components/growth-pillars"), {
+  loading: () => <div className="min-h-[600px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
+});
+const ProcessClose = dynamic(() => import("../components/process-close"), {
+  loading: () => <div className="min-h-[600px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
+});
 const TargetAudience = dynamic(() => import("../components/target-audience"), {
   loading: () => <div className="min-h-[500px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
 });
@@ -73,11 +79,13 @@ export default function Page() {
           <HeroSection />
           <ViralVideosShowcase />
           <ServicesSection />
-          <TargetAudience />
+          <GrowthPillars />
           <ResultsIntroSection />
           <ResultsSection />
+          <TargetAudience />
           <FounderSection />
           {/* <TestimonialsSection /> */}
+          <ProcessClose />
         </main>
         <Footer />
       </div>
