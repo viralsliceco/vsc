@@ -7,11 +7,11 @@ const TargetAudience = () => {
     <section id="entrepreneur" className="bg-black py-20 sm:py-24 lg:py-28">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
-          {/* Column 1: For Entrepreneurs */}
+          {/* Column 1: For Influencers */}
           <div className="relative flex flex-col justify-end items-center text-center p-10 min-h-[550px] rounded-2xl overflow-hidden border border-border">
             <Image
               src="/images/creator.jpg"
-              alt="Entrepreneur"
+              alt="Influencer"
               width={1000}
               height={1000}
               className="absolute top-0 left-0 w-full h-full object-cover z-0"
@@ -23,22 +23,22 @@ const TargetAudience = () => {
             <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
             <div className="relative z-20 flex flex-col items-center gap-y-6">
               <h2 className="font-display text-4xl font-bold uppercase text-text-primary">
-                For Entrepreneurs
+                For Influencers
               </h2>
               <p className="text-md text-text-secondary max-w-md">
                 We help motivated{" "}
-                <b className="font-bold text-text-primary">Entrepreneurs</b>{" "}
+                <b className="font-bold text-text-primary">Influencers</b>{" "}
                 make viral videos.
               </p>
               <Link href="/contact">
                 <Button className="inline-flex items-center justify-center cursor-pointer rounded-2xl bg-primary px-8 py-4 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                  Become A VSC Entrepreneur
+                  Become A VSC Influencer
                 </Button>
               </Link>
             </div>
           </div>
 
-          {/* Column 2: For Big Brands */}
+          {/* Column 2: For Businesses */}
           <div
             id="brand"
             className="relative flex flex-col justify-end items-center text-center p-10 min-h-[550px] rounded-2xl overflow-hidden border border-border"
@@ -57,11 +57,11 @@ const TargetAudience = () => {
             <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
             <div className="relative z-20 flex flex-col items-center gap-y-6">
               <h2 className="font-display text-4xl font-bold uppercase text-text-primary">
-                For Big Brands
+                For Businesses
               </h2>
               <p className="text-md text-text-secondary max-w-md">
                 We integrate{" "}
-                <b className="font-bold text-text-primary">Big Brands</b> into
+                <b className="font-bold text-text-primary">Businesses</b> into
                 cultural relevance at scale.
               </p>
               <Link href="/contact">
