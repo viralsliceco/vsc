@@ -42,10 +42,10 @@ const Founder = () => {
 
                         <div className="space-y-5 text-lg text-text-secondary font-body mb-8">
                             <p>
-                                At <strong className="text-white font-semibold">Viral Slice Co.</strong>, we are a dedicated early-stage media and content management team based in Columbus, Ohio. Our mission is simple: create high-performing content that captures attention, drives engagement, and builds communities online.
+                                At <strong className="text-white font-semibold">Viral Slice Co.</strong>, we are a hands-on media and content team based in Columbus, Ohio, built on 10+ years of making content for 100+ brands. Our mission is simple: create high-performing content that captures attention, drives engagement, and builds communities online.
                             </p>
                             <p>
-                                With <strong className="text-white font-semibold">50M+ monthly views</strong>, <strong className="text-white font-semibold">10M+ followers</strong>, and over <strong className="text-white font-semibold">2B+ minutes viewed</strong> across client projects and personal brands,{" we've proven that our approach works."}
+                                With <strong className="text-white font-semibold">85M+ monthly views</strong>, <strong className="text-white font-semibold">15M+ followers</strong>, and over <strong className="text-white font-semibold">5B+ minutes viewed</strong> across client projects and personal brands,{" we've proven that our approach works."}
                             </p>
                             <p>
                                 {"Whether you're a business or an influencer, we specialize in crafting viral videos, social campaigns, and storytelling strategies that maximize reach on platforms like TikTok, Instagram Reels, and YouTube Shorts."}
