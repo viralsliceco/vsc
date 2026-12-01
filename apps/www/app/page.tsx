@@ -32,7 +32,7 @@ const structuredData = {
   ],
   "founder": {
     "@type": "Person",
-    "name": "Viral Slice Co. Founder"
+    "name": "James Stauffer"
   }
 };
 

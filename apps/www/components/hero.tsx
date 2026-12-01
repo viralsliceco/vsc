@@ -25,7 +25,7 @@ export default function HeroSection() {
                 >
                     <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
                     <span className="text-white text-[0.78rem] font-normal leading-none">
-                        Viral Slice Co. is the leader in <strong className="font-semibold">Viral Videos</strong>
+                        <strong className="font-semibold">85M+ monthly views</strong>&nbsp;across our clients&apos; content
                     </span>                
                     </div>
 

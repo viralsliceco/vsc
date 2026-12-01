@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 // real, defensible totals across the VSC client portfolio. Update as the
 // portfolio grows — keep them rounded to readable thresholds.
 const STATS = [
-  { value: "1.8B+", label: "Views generated" },
-  { value: "100+", label: "Brands served" },
+  { value: "85M+", label: "Monthly views" },
+  { value: "100+", label: "Brands in 10 years" },
 ];
 
 const POINTS = [
