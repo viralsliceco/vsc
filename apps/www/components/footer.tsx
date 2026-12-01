@@ -72,10 +72,10 @@ export default function Footer() {
                         <p className="text-zinc-400 text-sm">
                             For support please email{' '}
                             <a
-                                href="mailto:hello@virasliceco.com"
+                                href="mailto:hello@viralsliceco.com"
                                 className="text-primary hover:text-primary/80 transition-colors duration-200"
                             >
-                                hello@virasliceco.com
+                                hello@viralsliceco.com
                             </a>
                         </p>
                     </div> */}
@@ -85,7 +85,7 @@ export default function Footer() {
                     <div className="border-t border-zinc-900 mt-12 pt-8">
                         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                             <div className="text-zinc-400 text-sm">
-                                Viral Slice Co. © 2025 | All Rights Reserved
+                                Viral Slice Co. © 2026 | All Rights Reserved
                             </div>
 
                             <div className="flex flex-wrap gap-4 text-sm">
