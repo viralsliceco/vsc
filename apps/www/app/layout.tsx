@@ -38,35 +38,35 @@ const fontAnton = Anton({
 
 export const metadata: Metadata = {
   title: {
-    default: "Drive Explosive Growth with Viral Marketing - Viral Slice Co.",
+    default: "Short-Form Video Agency in Columbus, Ohio | Viral Slice Co.",
     template: "%s | Viral Slice Co."
   },
-  description: "Transform your brand with viral marketing that drives explosive growth. Viral Slice Co. creates content that captivates audiences and delivers measurable results for businesses worldwide.",
+  description: "Viral Slice Co. is a short-form video agency in Columbus, Ohio. Strategy, scripting, production and editing for TikTok, Reels and Shorts. Our clients' content earns 85M+ monthly views. Get a free 15-minute content teardown.",
   keywords: [
-    "viral marketing",
-    "content marketing", 
-    "social media marketing",
-    "brand growth",
-    "viral content creation",
-    "digital marketing agency",
-    "influencer marketing",
-    "content strategy",
-    "brand awareness",
-    "marketing ROI"
+    "short form video agency",
+    "video marketing agency",
+    "social media video agency",
+    "video production company columbus",
+    "video marketing agency columbus",
+    "tiktok marketing agency",
+    "instagram reels agency",
+    "youtube shorts agency",
+    "video content agency",
+    "columbus ohio video agency"
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://viralsliceco.com",
     siteName: "Viral Slice Co.",
-    title: "Drive Explosive Growth with Viral Marketing - Viral Slice Co.",
-    description: "Transform your brand with viral marketing that drives explosive growth. Viral Slice Co. creates content that captivates audiences and delivers measurable results for businesses worldwide.",
+    title: "Short-Form Video Agency in Columbus, Ohio | Viral Slice Co.",
+    description: "Viral Slice Co. is a short-form video agency in Columbus, Ohio. Strategy, scripting, production and editing for TikTok, Reels and Shorts. Our clients' content earns 85M+ monthly views. Get a free 15-minute content teardown.",
     images: [
       {
         url: "/vsc-large.png",
         width: 1200,
         height: 630,
-        alt: "Viral Slice Co. - Drive Explosive Growth with Viral Marketing",
+        alt: "Viral Slice Co. - Short-Form Video Agency in Columbus, Ohio",
         type: "image/png",
       }
     ],
@@ -75,12 +75,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@viralsliceco",
     creator: "@viralsliceco",
-    title: "Drive Explosive Growth with Viral Marketing - Viral Slice Co.",
-    description: "Transform your brand with viral marketing that drives explosive growth. Viral Slice Co. creates content that captivates audiences and delivers measurable results.",
+    title: "Short-Form Video Agency in Columbus, Ohio | Viral Slice Co.",
+    description: "Short-form video that sells: strategy, production and editing for TikTok, Reels and Shorts. 85M+ monthly views for our clients.",
     images: [
       {
         url: "/vsc-large.png",
-        alt: "Viral Slice Co. - Drive Explosive Growth with Viral Marketing",
+        alt: "Viral Slice Co. - Short-Form Video Agency in Columbus, Ohio",
       }
     ],
   },
