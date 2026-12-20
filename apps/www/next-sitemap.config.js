@@ -2,7 +2,7 @@
 const config = {
   siteUrl: process.env.SITE_URL || 'https://viralsliceco.com',
   generateRobotsTxt: true,
-  exclude: ['/admin/*', '/api/*', '/get-started', '/thanks'],
+  exclude: ['/admin/*', '/api/*', '/get-started', '/thanks', '/creators'],
   robotsTxtOptions: {
     policies: [
       {
@@ -23,7 +23,7 @@ const config = {
     if (path === '/') {
       priority = 1.0;
       changefreq = 'weekly';
-    } else if (path === '/brands' || path === '/creators') {
+    } else if (path === '/brands') {
       priority = 0.8;
       changefreq = 'monthly';
     } else if (path === '/blog') {
