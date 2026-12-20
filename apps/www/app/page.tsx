@@ -6,29 +6,48 @@ import { Spinner } from "@workspace/ui/components/ui/shadcn-io/spinner";
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": "https://viralsliceco.com/#business",
   "name": "Viral Slice Co.",
-  "description": "Transform your brand with viral marketing that drives explosive growth. Viral Slice Co. creates content that captivates audiences and delivers measurable results for businesses worldwide.",
+  "legalName": "Stauffer Media Group LLC",
+  "description": "Short-form video agency in Columbus, Ohio. Strategy, scripting, production, editing, posting, and paid amplification for TikTok, Instagram Reels, and YouTube Shorts.",
   "url": "https://viralsliceco.com",
   "logo": "https://viralsliceco.com/vsc-large.png",
   "image": "https://viralsliceco.com/vsc-large.png",
+  "email": "hello@viralsliceco.com",
+  "telephone": "+1-407-758-7472",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Columbus",
+    "addressRegion": "OH",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Columbus" },
+    { "@type": "State", "name": "Ohio" },
+    { "@type": "Country", "name": "United States" }
+  ],
   "sameAs": [
-    "https://twitter.com/viralsliceco",
     "https://instagram.com/viralsliceco",
     "https://linkedin.com/company/viralsliceco"
   ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer service",
-    "availableLanguage": "English"
-  },
-  "areaServed": "Worldwide",
   "serviceType": [
-    "Viral Marketing",
-    "Content Marketing",
-    "Social Media Marketing",
-    "Brand Strategy",
-    "Digital Marketing"
+    "Short-Form Video Production",
+    "Social Media Video Marketing",
+    "Video Content Strategy",
+    "Video Editing",
+    "TikTok Marketing",
+    "Instagram Reels Production",
+    "YouTube Shorts Production",
+    "Long-Form Video Production",
+    "YouTube Marketing",
+    "Website Design",
+    "Landing Page Design",
+    "Search Engine Optimization",
+    "Meta Ads Management",
+    "Google Ads Management",
+    "App Development",
+    "Marketing Automation"
   ],
   "founder": {
     "@type": "Person",
@@ -41,6 +60,9 @@ const ServicesSection = dynamic(() => import("../components/services"), {
 });
 const GrowthPillars = dynamic(() => import("../components/growth-pillars"), {
   loading: () => <div className="min-h-[600px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
+});
+const GrowthStack = dynamic(() => import("../components/growth-stack"), {
+  loading: () => <div className="min-h-[500px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
 });
 const ProcessClose = dynamic(() => import("../components/process-close"), {
   loading: () => <div className="min-h-[600px] bg-black animate-pulse flex items-center justify-center"><Spinner /></div>
@@ -80,6 +102,7 @@ export default function Page() {
           <ViralVideosShowcase />
           <ServicesSection />
           <GrowthPillars />
+          <GrowthStack />
           <ResultsIntroSection />
           <ResultsSection />
           <TargetAudience />

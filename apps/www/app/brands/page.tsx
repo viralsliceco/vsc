@@ -4,9 +4,10 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
-  title: "For Brands",
+  title: "Short-Form Video for Brands",
   description:
-    "Built for brands that want to win attention. Viral Slice Co. is the creative + distribution partner for brands ready to scale content beyond posting and praying.",
+    "Done-for-you short-form video for brands: strategy, scripting, production, editing and reporting. We turn attention into customers — $37K in ad spend became $130K in sales for one client. Book a free teardown.",
+  alternates: { canonical: "https://viralsliceco.com/brands" },
 };
 
 export default function Page() {
