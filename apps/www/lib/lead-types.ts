@@ -23,14 +23,21 @@ export const MONTHLY_REVENUE_OPTIONS = [
   "Pre-revenue",
 ] as const;
 
+// $2,500/mo is the minimum engagement. The first option is the only
+// disqualifying answer: it routes to /thanks/resources (no booking calendar)
+// and suppresses the QualifiedLead Meta event.
 export const MARKETING_BUDGET_OPTIONS = [
-  "Under $1k / mo",
-  "$1k – $5k / mo",
-  "$5k – $15k / mo",
-  "$15k – $50k / mo",
-  "$50k+ / mo",
-  "Not sure yet",
+  "Under $2,500 / mo",
+  "$2,500 – $5,000 / mo",
+  "$5,000 – $15,000 / mo",
+  "$15,000+ / mo",
 ] as const;
+
+export function isQualifiedBudget(
+  budget: (typeof MARKETING_BUDGET_OPTIONS)[number],
+): boolean {
+  return budget !== "Under $2,500 / mo";
+}
 
 export const PRIMARY_GOAL_OPTIONS = [
   "More qualified leads",

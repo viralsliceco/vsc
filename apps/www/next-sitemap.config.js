@@ -2,7 +2,7 @@
 const config = {
   siteUrl: process.env.SITE_URL || 'https://viralsliceco.com',
   generateRobotsTxt: true,
-  exclude: ['/admin/*', '/api/*', '/get-started', '/thanks', '/creators'],
+  exclude: ['/admin/*', '/api/*', '/get-started', '/thanks', '/thanks/*', '/creators'],
   robotsTxtOptions: {
     policies: [
       {

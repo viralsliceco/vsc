@@ -10,7 +10,7 @@
 // If either is missing this becomes a no-op (logged warning, ok:false).
 
 import { createHash } from "node:crypto";
-import type { LeadInput } from "../lead-types";
+import { isQualifiedBudget, type LeadInput } from "../lead-types";
 
 function sha256(s: string): string {
   return createHash("sha256").update(s.trim().toLowerCase()).digest("hex");
@@ -53,25 +53,40 @@ export async function sendMetaLeadEvent(
   if (meta.fbp) userData.fbp = meta.fbp;
   if (meta.fbc) userData.fbc = meta.fbc;
 
-  const body = {
-    data: [
-      {
-        event_name: "Lead",
-        event_time: Math.floor(Date.now() / 1000),
-        event_id: meta.eventId,
-        action_source: "website",
-        event_source_url: meta.eventSourceUrl,
-        user_data: userData,
-        custom_data: {
-          content_name: "Lead Form Submitted",
-          lead_business: lead.businessName,
-          lead_industry: lead.industry,
-          lead_revenue: lead.monthlyRevenue,
-          lead_budget: lead.marketingBudget,
-        },
-      },
-    ],
+  const eventTime = Math.floor(Date.now() / 1000);
+  const customData = {
+    content_name: "Lead Form Submitted",
+    lead_business: lead.businessName,
+    lead_industry: lead.industry,
+    lead_revenue: lead.monthlyRevenue,
+    lead_budget: lead.marketingBudget,
   };
+  const events: Record<string, unknown>[] = [
+    {
+      event_name: "Lead",
+      event_time: eventTime,
+      event_id: meta.eventId,
+      action_source: "website",
+      event_source_url: meta.eventSourceUrl,
+      user_data: userData,
+      custom_data: customData,
+    },
+  ];
+  // Parallel custom event for leads at or above the $2,500/mo floor.
+  // The `-q` suffix matches the client trackQualifiedLead eventID so Meta
+  // dedupes server/client QualifiedLead without touching Lead dedupe.
+  if (isQualifiedBudget(lead.marketingBudget)) {
+    events.push({
+      event_name: "QualifiedLead",
+      event_time: eventTime,
+      event_id: `${meta.eventId}-q`,
+      action_source: "website",
+      event_source_url: meta.eventSourceUrl,
+      user_data: userData,
+      custom_data: customData,
+    });
+  }
+  const body = { data: events };
 
   try {
     const url = `https://graph.facebook.com/v18.0/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(token)}`;

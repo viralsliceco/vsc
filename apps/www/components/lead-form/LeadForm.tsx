@@ -25,9 +25,10 @@ import {
   MARKETING_BUDGET_OPTIONS,
   PRIMARY_GOAL_OPTIONS,
   TIMELINE_OPTIONS,
+  isQualifiedBudget,
 } from "@/lib/lead-types";
 import { captureAttribution, getAttribution } from "@/lib/utm";
-import { trackLead } from "@/components/meta-pixel";
+import { trackLead, trackQualifiedLead } from "@/components/meta-pixel";
 import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 import { Label, FieldError, TextInput, Select, TextArea } from "./fields";
 
@@ -168,7 +169,14 @@ export default function LeadForm() {
       if (!res.ok || !json.ok) {
         throw new Error(json.error || `Submission failed (${res.status})`);
       }
-      if (json.eventId) trackLead(json.eventId);
+      const qualified = isQualifiedBudget(result.data.marketingBudget);
+      if (json.eventId) {
+        trackLead(json.eventId);
+        // Parallel custom event, only for leads at or above the $2,500/mo
+        // floor. Once it accumulates ~10+/month, ad sets can switch their
+        // optimization event from Lead to QualifiedLead.
+        if (qualified) trackQualifiedLead(json.eventId);
+      }
       // GA4 standard event for lead generation. value/currency help GA4 build
       // monetary attribution reports later if you ever want them.
       sendGAEvent("event", "generate_lead", {
@@ -177,12 +185,16 @@ export default function LeadForm() {
         lead_industry: result.data.industry,
         lead_revenue: result.data.monthlyRevenue,
         lead_budget: result.data.marketingBudget,
+        lead_qualified: qualified,
       });
       // Google Ads conversion: the GTM container (GTM-M8F7GV96) has a
       // "Lead Form Submit Event" trigger on this event name wired to the
       // "Book appointment" conversion action (AW-18594112451).
       sendGTMEvent({ event: "lead_form_submit" });
-      router.push("/thanks");
+      // Only qualified leads reach the booking calendar. Under-threshold
+      // submissions are still recorded (sheet + email + Lead event) but get
+      // a no-calendar page instead of Myka's schedule.
+      router.push(qualified ? "/thanks" : "/thanks/resources");
     } catch (err) {
       console.error("[lead] submit failed", err);
       setSubmitError(
@@ -321,7 +333,9 @@ export default function LeadForm() {
             <FieldError message={errors.monthlyRevenue} />
           </div>
           <div>
-            <Label htmlFor="marketingBudget" required>Marketing budget</Label>
+            <Label htmlFor="marketingBudget" required>
+              What are you prepared to invest in marketing each month?
+            </Label>
             <Select
               id="marketingBudget"
               name="marketingBudget"
