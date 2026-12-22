@@ -23,14 +23,42 @@ export const MONTHLY_REVENUE_OPTIONS = [
   "Pre-revenue",
 ] as const;
 
+// $2,500/mo is the minimum engagement. "Under $2,500" and "Not sure yet"
+// are the disqualifying answers: they route to /thanks/project (scoped
+// project inquiry, no booking calendar) and suppress the QualifiedLead
+// Meta event. Keeping "Not sure yet" stops unsure visitors from falsely
+// picking a qualified tier just to continue.
 export const MARKETING_BUDGET_OPTIONS = [
-  "Under $1k / mo",
-  "$1k – $5k / mo",
-  "$5k – $15k / mo",
-  "$15k – $50k / mo",
-  "$50k+ / mo",
+  "Under $2,500 / mo",
+  "$2,500 – $5,000 / mo",
+  "$5,000 – $15,000 / mo",
+  "$15,000+ / mo",
   "Not sure yet",
 ] as const;
+
+export function isQualifiedBudget(
+  budget: (typeof MARKETING_BUDGET_OPTIONS)[number],
+): boolean {
+  return budget !== "Under $2,500 / mo" && budget !== "Not sure yet";
+}
+
+// Scoped-project inquiry (the under-floor path on /thanks/project).
+export const PROJECT_NEED_OPTIONS = [
+  "A website (new build or redesign)",
+  "Paid ads management (Meta or Google)",
+  "A website and ads",
+  "Something else / not sure",
+] as const;
+
+export const projectInquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Please enter your name"),
+  email: z.string().trim().email("Please enter a valid email"),
+  businessName: z.string().trim().max(200).optional().or(z.literal("")),
+  need: z.enum(PROJECT_NEED_OPTIONS),
+  message: z.string().max(2000).optional().or(z.literal("")),
+});
+
+export type ProjectInquiryInput = z.infer<typeof projectInquirySchema>;
 
 export const PRIMARY_GOAL_OPTIONS = [
   "More qualified leads",

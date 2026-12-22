@@ -77,3 +77,13 @@ export function trackLead(eventId: string) {
   if (typeof window === "undefined" || !window.fbq) return;
   window.fbq("track", "Lead", {}, { eventID: eventId });
 }
+
+/**
+ * Fires a deduplicated custom `QualifiedLead` event for submissions at or
+ * above the $2,500/mo budget floor. The eventID gets a `-q` suffix so it
+ * dedupes against the server CAPI QualifiedLead event, never against Lead.
+ */
+export function trackQualifiedLead(eventId: string) {
+  if (typeof window === "undefined" || !window.fbq) return;
+  window.fbq("trackCustom", "QualifiedLead", {}, { eventID: `${eventId}-q` });
+}
