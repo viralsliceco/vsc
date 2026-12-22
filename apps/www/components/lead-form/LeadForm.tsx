@@ -192,9 +192,26 @@ export default function LeadForm() {
       // "Book appointment" conversion action (AW-18594112451).
       sendGTMEvent({ event: "lead_form_submit" });
       // Only qualified leads reach the booking calendar. Under-threshold
-      // submissions are still recorded (sheet + email + Lead event) but get
-      // a no-calendar page instead of Myka's schedule.
-      router.push(qualified ? "/thanks" : "/thanks/resources");
+      // submissions are still recorded (sheet + email + Lead event) but go
+      // to the scoped-project page instead of the schedule. Stash contact
+      // details so that page's inquiry form comes prefilled.
+      if (qualified) {
+        router.push("/thanks");
+      } else {
+        try {
+          sessionStorage.setItem(
+            "vsc-lead-contact",
+            JSON.stringify({
+              fullName: result.data.fullName,
+              email: result.data.email,
+              businessName: result.data.businessName,
+            }),
+          );
+        } catch {
+          // Best-effort; the form works unprefilled.
+        }
+        router.push("/thanks/project");
+      }
     } catch (err) {
       console.error("[lead] submit failed", err);
       setSubmitError(
