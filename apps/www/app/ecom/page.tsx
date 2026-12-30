@@ -9,7 +9,7 @@ import LeadForm from "@/components/lead-form/LeadForm";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Creative + Ad Management for Ecom Brands | Viral Slice Co.",
+  title: "Creative + Ad Management for Ecom Brands",
   description:
     "We build the creative and run the ads for ecom brands. One client's December: $155.8K in sales, up 74% year over year.",
   robots: { index: false, follow: false }, // Paid-traffic lander, same as /get-started.

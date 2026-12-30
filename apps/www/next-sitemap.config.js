@@ -11,9 +11,6 @@ const config = {
         disallow: ['/admin/', '/api/', '/_next/', '/get-started', '/ecom', '/thanks'],
       },
     ],
-    additionalSitemaps: [
-      'https://viralsliceco.com/sitemap.xml',
-    ],
   },
   transform: async (config, path) => {
     // Custom priority for different pages
