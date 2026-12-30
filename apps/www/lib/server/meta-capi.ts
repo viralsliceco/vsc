@@ -10,7 +10,7 @@
 // If either is missing this becomes a no-op (logged warning, ok:false).
 
 import { createHash } from "node:crypto";
-import { isQualifiedBudget, type LeadInput } from "../lead-types";
+import { isQualifiedLead, type LeadInput } from "../lead-types";
 
 function sha256(s: string): string {
   return createHash("sha256").update(s.trim().toLowerCase()).digest("hex");
@@ -72,10 +72,11 @@ export async function sendMetaLeadEvent(
       custom_data: customData,
     },
   ];
-  // Parallel custom event for leads at or above the $2,500/mo floor.
+  // Parallel custom event for leads at or above the $2,500/mo floor
+  // (or the $1M+/mo revenue override — see isQualifiedLead).
   // The `-q` suffix matches the client trackQualifiedLead eventID so Meta
   // dedupes server/client QualifiedLead without touching Lead dedupe.
-  if (isQualifiedBudget(lead.marketingBudget)) {
+  if (isQualifiedLead(lead)) {
     events.push({
       event_name: "QualifiedLead",
       event_time: eventTime,

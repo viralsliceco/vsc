@@ -42,6 +42,22 @@ export function isQualifiedBudget(
   return budget !== "Under $2,500 / mo" && budget !== "Not sure yet";
 }
 
+// Enterprise override: a business doing $1M+/mo that answers "Not sure
+// yet" on budget is scoping agencies, not under the floor (a real
+// enterprise inquiry reached the scoped-project page this way in Dec
+// 2026). An explicit "Under $2,500 / mo" answer is a conscious budget
+// statement, so the override never applies to it.
+export function isQualifiedLead(lead: {
+  marketingBudget: (typeof MARKETING_BUDGET_OPTIONS)[number];
+  monthlyRevenue: (typeof MONTHLY_REVENUE_OPTIONS)[number];
+}): boolean {
+  if (isQualifiedBudget(lead.marketingBudget)) return true;
+  return (
+    lead.marketingBudget === "Not sure yet" &&
+    lead.monthlyRevenue === "$1M+ / mo"
+  );
+}
+
 // Scoped-project inquiry (the under-floor path on /thanks/project).
 export const PROJECT_NEED_OPTIONS = [
   "A website (new build or redesign)",

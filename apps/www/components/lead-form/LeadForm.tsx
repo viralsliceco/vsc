@@ -25,7 +25,7 @@ import {
   MARKETING_BUDGET_OPTIONS,
   PRIMARY_GOAL_OPTIONS,
   TIMELINE_OPTIONS,
-  isQualifiedBudget,
+  isQualifiedLead,
 } from "@/lib/lead-types";
 import { captureAttribution, getAttribution } from "@/lib/utm";
 import { trackLead, trackQualifiedLead } from "@/components/meta-pixel";
@@ -169,7 +169,7 @@ export default function LeadForm() {
       if (!res.ok || !json.ok) {
         throw new Error(json.error || `Submission failed (${res.status})`);
       }
-      const qualified = isQualifiedBudget(result.data.marketingBudget);
+      const qualified = isQualifiedLead(result.data);
       if (json.eventId) {
         trackLead(json.eventId);
         // Parallel custom event, only for leads at or above the $2,500/mo
