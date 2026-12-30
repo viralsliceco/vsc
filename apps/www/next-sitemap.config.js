@@ -2,13 +2,13 @@
 const config = {
   siteUrl: process.env.SITE_URL || 'https://viralsliceco.com',
   generateRobotsTxt: true,
-  exclude: ['/admin/*', '/api/*', '/get-started', '/thanks', '/thanks/*', '/creators'],
+  exclude: ['/admin/*', '/api/*', '/get-started', '/ecom', '/thanks', '/thanks/*', '/creators'],
   robotsTxtOptions: {
     policies: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/_next/', '/get-started', '/thanks'],
+        disallow: ['/admin/', '/api/', '/_next/', '/get-started', '/ecom', '/thanks'],
       },
     ],
     additionalSitemaps: [
