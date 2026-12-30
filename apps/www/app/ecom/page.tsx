@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 // Shopify YoY + the same account's Ads Manager). Change only with proof.
 const STATS = [
   { value: "+74%", label: "Client December, YoY" },
+  { value: "\u00bd", label: "The ad spend of last Dec" },
   { value: "2.4–4.5", label: "ROAS, every campaign" },
   { value: "85M+", label: "Monthly client views" },
 ];
@@ -59,8 +60,9 @@ export default function EcomPage() {
             </h1>
             <p className="text-zinc-300 text-base md:text-lg mb-7 max-w-lg">
               Last December this store did $89.5K. This December: $155.8K.
-              Same products, same prices. The change was the creative and who
-              ran the ads. That was us.
+              Same products, same prices, and half the ad spend of the year
+              before. The change was the creative and who ran the ads. That
+              was us.
             </p>
 
             {/* The anonymized Shopify year-over-year chart from the client
